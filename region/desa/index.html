@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Desa Indonesia</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+
+<body onload="loadDesa()">
+
+    <header>
+        <h1>Kode Wilayah Indonesia</h1>
+        <p>Daftar Desa</p>
+    </header>
+
+    <div class="container">
+
+        <div class="theme-switch-container">
+            <button class="theme-switch" type="button" onclick="toggleTheme()">Mode Gelap</button>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="../../">Home</a> <span>/</span>
+            <a href="../provinsi/">Provinsi</a> <span>/</span>
+            <a href="javascript:history.back()">Kecamatan</a> <span>/</span>
+            Desa & Kelurahan
+        </div>
+
+        <div class="map-panel">
+            <div class="map-card">
+                <div class="map-header">
+                    <h2>Mini Map Desa</h2>
+                    <p id="desa-map-label">Pilih desa di tabel untuk melihat lokasi</p>
+                </div>
+                <iframe id="desa-map" src="https://www.google.com/maps?q=Indonesia&z=5&output=embed" loading="lazy" title="Peta Desa"></iframe>
+                <div class="map-footer">
+                    <span id="desa-coordinates">Koordinat: -</span>
+                    <a id="desa-map-link" href="https://www.google.com/maps?q=Indonesia" target="_blank" rel="noopener">Buka di Google Maps</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text" id="search" placeholder="Cari desa...">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama desa</th>
+                    </tr>
+                </thead>
+                <tbody id="data"></tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            andyjavadams &copy; 2026
+        </div>
+
+    </div>
+
+    <script src="../../script/script.js"></script>
+    <script>
+        // Fallback toggleTheme - MUST override
+        window.toggleTheme = window.toggleTheme || function() {
+            const current = document.documentElement.getAttribute("data-theme") || "light";
+            const next = current === "light" ? "dark" : "light";
+            localStorage.setItem("theme", next);
+            // FORCE the attribute to change
+            document.documentElement.removeAttribute("data-theme");
+            document.documentElement.setAttribute("data-theme", next);
+            const buttons = document.querySelectorAll(".theme-switch");
+            buttons.forEach(btn => {
+                btn.textContent = next === "light" ? "Mode Gelap" : "Mode Terang";
+            });
+        };
+        // Initialize theme on load
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() {
+                const saved = localStorage.getItem("theme") || "light";
+                document.documentElement.setAttribute("data-theme", saved);
+            });
+        } else {
+            const saved = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", saved);
+        }
+
+        // Immediate fallback untuk showDesaLocation
+        window.showDesaLocation = window.showDesaLocation || function(kode, nama) {
+            const query = nama + ", Indonesia";
+            const frame = document.getElementById('desa-map');
+            const labelEl = document.getElementById('desa-map-label');
+            const coordsEl = document.getElementById('desa-coordinates');
+            const linkEl = document.getElementById('desa-map-link');
+            
+            if (frame && labelEl && coordsEl && linkEl) {
+                frame.src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=12&output=embed`;
+                labelEl.textContent = `Lokasi: ${nama}`;
+                coordsEl.textContent = `Koordinat: -`;
+                linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+            }
+        };
+
+        document.getElementById("search").addEventListener("keyup", function () {
+
+            let input = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#data tr");
+
+            rows.forEach(row => {
+
+                let text = row.innerText.toLowerCase();
+
+                row.style.display = text.includes(input) ? "" : "none";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

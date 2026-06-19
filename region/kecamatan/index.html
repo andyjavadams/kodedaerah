@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Kecamatan Indonesia</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+
+<body onload="loadKecamatan()">
+
+    <header>
+        <h1>Kode Wilayah Indonesia</h1>
+        <p>Daftar Kecamatan</p>
+    </header>
+
+    <div class="container">
+
+        <div class="theme-switch-container">
+            <button class="theme-switch" type="button" onclick="toggleTheme()">Mode Gelap</button>
+        </div>
+
+        <div class="breadcrumb">
+            <a href="../../">Home</a> <span>/</span>
+            <a href="../provinsi/">Provinsi</a> <span>/</span>
+            <a href="javascript:history.back()">Kabupaten & Kota</a> <span>/</span>
+            Kecamatan
+        </div>
+        <div class="search">
+            <input type="text" id="search" placeholder="Cari kecamatan...">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama kecamatan</th>
+                    </tr>
+                </thead>
+                <tbody id="data"></tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+              andyjavadams &copy; 2026
+        </div>
+
+    </div>
+
+    <script src="../../script/script.js"></script>
+    <script>
+        // Fallback toggleTheme - MUST override
+        window.toggleTheme = window.toggleTheme || function() {
+            const current = document.documentElement.getAttribute("data-theme") || "light";
+            const next = current === "light" ? "dark" : "light";
+            localStorage.setItem("theme", next);
+            // FORCE the attribute to change
+            document.documentElement.removeAttribute("data-theme");
+            document.documentElement.setAttribute("data-theme", next);
+            const buttons = document.querySelectorAll(".theme-switch");
+            buttons.forEach(btn => {
+                btn.textContent = next === "light" ? "Mode Gelap" : "Mode Terang";
+            });
+        };
+        // Initialize theme on load
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() {
+                const saved = localStorage.getItem("theme") || "light";
+                document.documentElement.setAttribute("data-theme", saved);
+            });
+        } else {
+            const saved = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", saved);
+        }
+
+        document.getElementById("search").addEventListener("keyup", function () {
+
+            let input = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#data tr");
+
+            rows.forEach(row => {
+
+                let text = row.innerText.toLowerCase();
+
+                row.style.display = text.includes(input) ? "" : "none";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
